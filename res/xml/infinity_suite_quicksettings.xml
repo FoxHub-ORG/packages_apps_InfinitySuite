@@ -173,6 +173,12 @@
             android:title="@string/split_qs_title"
             android:summary="@string/split_qs_summary" />
 
+        <com.infinity.support.preferences.SystemSettingSwitchPreference
+            android:key="coloros_dock_enabled"
+            android:title="@string/coloros_dock_title"
+            android:summary="@string/coloros_dock_summary"
+            android:defaultValue="true" />
+
         <com.infinity.support.preferences.SystemSettingListPreference
             android:key="infinity_revamped_qs"
             android:title="@string/infinity_qs_style_title"
