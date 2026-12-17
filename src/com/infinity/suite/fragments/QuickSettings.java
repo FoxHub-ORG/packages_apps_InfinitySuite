@@ -74,7 +74,7 @@ public class QuickSettings extends SettingsPreferenceFragment implements
     private static final String KEY_QS_TILE_LABEL_HIDE = "qs_tile_label_hide";
     private static final String KEY_INFINITY_QS_STYLE = "infinity_revamped_qs";
     private static final String KEY_QS_TILE_GRADIENT = "qs_tile_gradient";
-    private static final String KEY_SPLIT_QS_ENABLED = "qs_split_shade";
+    private static final String KEY_SPLIT_QS_ENABLED = "qs_dual_shade";
     private static final String KEY_CUSTOM_GRADIENT_COLOR_MODE = "custom_gradient_color_mode";
     private static final String KEY_CUSTOM_GRADIENT_START_COLOR = "custom_gradient_start_color";
     private static final String KEY_CUSTOM_GRADIENT_END_COLOR = "custom_gradient_end_color";
@@ -85,6 +85,7 @@ public class QuickSettings extends SettingsPreferenceFragment implements
     private static final int QS_STYLE_INFINITY_X = 1;
     private static final int QS_STYLE_HYPEROS = 2;
     private static final int QS_STYLE_OXYGENOS = 3;
+    private static final int QS_STYLE_COLOROS = 4;
 
     private ListPreference mShowBrightnessSlider;
     private ListPreference mBrightnessSliderPosition;
@@ -195,13 +196,24 @@ public class QuickSettings extends SettingsPreferenceFragment implements
         if (mInfinityQsStyle != null) {
             mInfinityQsStyle.setValue(String.valueOf(qsStyle));
         }
+        if (mSplitQsEnabled != null) {
+            int defaultSplit = context.getResources().getConfiguration().smallestScreenWidthDp >= 600
+                    ? 1 : 0;
+            boolean splitEnabled = Settings.System.getIntForUser(resolver,
+                    Settings.System.QS_DUAL_SHADE, defaultSplit, UserHandle.USER_CURRENT) != 0;
+            mSplitQsEnabled.setChecked(splitEnabled);
+        }
     }
 
     private void updatePanelStylePrefs(int panelStyle) {
         boolean isClassic = panelStyle == 1;
+        boolean isColorOs = panelStyle == 2;
 
+        if (mQsPanelStyle != null) {
+            mQsPanelStyle.setVisible(!isColorOs);
+        }
         if (mQsTileShape != null) {
-            mQsTileShape.setVisible(!isClassic);
+            mQsTileShape.setVisible(!isClassic && !isColorOs);
         }
         if (mQsTileIconShape != null) {
             mQsTileIconShape.setVisible(isClassic);
@@ -234,7 +246,13 @@ public class QuickSettings extends SettingsPreferenceFragment implements
         int showBrightnessSlider = usePresetDefaults ? 0 : 1;
         boolean splitQsEnabled = style == QS_STYLE_HYPEROS;
 
-        if (style == QS_STYLE_INFINITY_X) {
+        if (style == QS_STYLE_COLOROS) {
+            panelStyle = 2;
+            tileLabelHide = false;
+            showBrightnessSlider = 1;
+            splitQsEnabled = getContext().getResources().getConfiguration()
+                    .smallestScreenWidthDp >= 600;
+        } else if (style == QS_STYLE_INFINITY_X) {
             panelStyle = 0;
             tileLabelHide = false;
         }
@@ -269,7 +287,7 @@ public class QuickSettings extends SettingsPreferenceFragment implements
                 LineageSettings.Secure.QS_SHOW_BRIGHTNESS_SLIDER, showBrightnessSlider,
                 UserHandle.USER_CURRENT);
         Settings.System.putIntForUser(resolver,
-                KEY_SPLIT_QS_ENABLED, splitQsEnabled ? 1 : 0, UserHandle.USER_CURRENT);
+                Settings.System.QS_DUAL_SHADE, splitQsEnabled ? 1 : 0, UserHandle.USER_CURRENT);
 
         if (mQsPanelStyle != null) {
             mQsPanelStyle.setValue(String.valueOf(panelStyle));
@@ -289,6 +307,11 @@ public class QuickSettings extends SettingsPreferenceFragment implements
 
     private int getQsStyleValueFromSetting() {
         ContentResolver resolver = getContext().getContentResolver();
+        int panelStyle = Settings.System.getIntForUser(resolver,
+                Settings.System.QS_PANEL_STYLE, 2, UserHandle.USER_CURRENT);
+        if (panelStyle == 2) {
+            return QS_STYLE_COLOROS;
+        }
         int value = Settings.System.getIntForUser(resolver,
                 KEY_INFINITY_QS_STYLE, QS_STYLE_STOCK, UserHandle.USER_CURRENT);
         return sanitizeQsStyleValue(value);
@@ -306,7 +329,7 @@ public class QuickSettings extends SettingsPreferenceFragment implements
     }
 
     private int sanitizeQsStyleValue(int style) {
-        if (style < QS_STYLE_STOCK || style > QS_STYLE_OXYGENOS) {
+        if (style < QS_STYLE_STOCK || style > QS_STYLE_COLOROS) {
             return QS_STYLE_STOCK;
         }
         return style;
@@ -389,11 +412,15 @@ public class QuickSettings extends SettingsPreferenceFragment implements
         Settings.System.putIntForUser(resolver,
                 Settings.System.QS_PANEL_STYLE, 2, UserHandle.USER_CURRENT);
         Settings.System.putIntForUser(resolver,
+                Settings.System.QS_DUAL_SHADE,
+                mContext.getResources().getConfiguration().smallestScreenWidthDp >= 600 ? 1 : 0,
+                UserHandle.USER_CURRENT);
+        Settings.System.putIntForUser(resolver,
                 Settings.System.QS_TILE_ANIMATION_STYLE, 0, UserHandle.USER_CURRENT);
         Settings.System.putIntForUser(resolver,
                 Settings.System.QS_TILE_LABEL_HIDE, 0, UserHandle.USER_CURRENT);
         Settings.System.putIntForUser(resolver,
-                KEY_INFINITY_QS_STYLE, QS_STYLE_STOCK, UserHandle.USER_CURRENT);
+                KEY_INFINITY_QS_STYLE, QS_STYLE_COLOROS, UserHandle.USER_CURRENT);
         Settings.System.putIntForUser(resolver,
                 KEY_CUSTOM_GRADIENT_COLOR_MODE, 0, UserHandle.USER_CURRENT);
         Settings.System.putIntForUser(resolver,

@@ -543,6 +543,7 @@
     <string name="infinity_qs_style_infinity_x">Infinity X Style</string>
     <string name="infinity_qs_style_hyperos">HyperOS Style</string>
     <string name="infinity_qs_style_oxygenos">OxygenOS Style</string>
+    <string name="infinity_qs_style_coloros" translatable="false">ColorOS Style</string>
 
     <!-- Emoji style -->
     <string name="emoji_style_title">Emoji style</string>

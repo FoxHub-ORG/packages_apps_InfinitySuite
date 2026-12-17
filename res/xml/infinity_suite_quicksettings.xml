@@ -169,10 +169,9 @@
         android:title="@string/qs_layout_category_title">
 
         <com.infinity.support.preferences.SystemSettingSwitchPreference
-            android:key="qs_split_shade"
+            android:key="qs_dual_shade"
             android:title="@string/split_qs_title"
-            android:summary="@string/split_qs_summary"
-            android:defaultValue="false" />
+            android:summary="@string/split_qs_summary" />
 
         <com.infinity.support.preferences.SystemSettingListPreference
             android:key="infinity_revamped_qs"
@@ -180,14 +179,14 @@
             android:summary="%s"
             android:entries="@array/infinity_qs_style_entries"
             android:entryValues="@array/infinity_qs_style_values"
-            android:defaultValue="0" />
+            android:defaultValue="4" />
 
         <com.infinity.support.preferences.SystemSettingListPreference
             android:key="qs_panel_style"
             android:title="@string/qs_panel_style_title"
             android:entries="@array/qs_panel_style_entries"
             android:entryValues="@array/qs_panel_style_values"
-            android:defaultValue="2" />
+            android:defaultValue="0" />
 
         <com.infinity.support.preferences.SystemSettingListPreference
             android:key="qs_tile_shape"
