@@ -590,10 +590,6 @@
     <string name="split_qs_title">Split QS Panel layout</string>
     <string name="split_qs_summary">Separate the notification panel (left swipe) from the expanded QS panel (right swipe)</string>
 
-    <!-- ColorOS 17 Dock -->
-    <string name="coloros_dock_title">ColorOS 17 Dock</string>
-    <string name="coloros_dock_summary">Use floating glass pill dock without search bar</string>
-
     <!-- AOD Peek -->
     <string name="doze_peek_title">AOD Peek</string>
     <string name="doze_peek_summary">Show ambient display briefly when the screen turns off</string>
