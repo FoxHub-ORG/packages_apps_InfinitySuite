@@ -1,0 +1,8 @@
+<resources>
+    <string name="fluid_controls">Control center</string>
+    <string name="fluid_appearance">Appearance</string>
+    <string name="fluid_interaction">Buttons and gestures</string>
+    <string name="fluid_pick_wallpaper">Choose wallpaper and colors</string>
+    <string name="fluid_lock_preview">Lock screen</string>
+    <string name="fluid_home_preview">Home screen</string>
+</resources>

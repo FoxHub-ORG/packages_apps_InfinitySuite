@@ -54,96 +54,17 @@ class CustomClockPreview : SettingsPreferenceFragment() {
             51, 52, 53, 54
         )
 
+        // Persist the original SystemUI IDs, independent of the shorter picker order.
+        private val STYLE_IDS = intArrayOf(0, 26, 27, 2, 4, 5, 24, 29)
         private val CLOCK_LAYOUTS = intArrayOf(
             R.layout.keyguard_clock_default,
-            R.layout.keyguard_clock_empty,
-            R.layout.keyguard_clock_oos,
-            R.layout.keyguard_clock_oos2,
-            R.layout.keyguard_clock_center,
-            R.layout.keyguard_clock_ios,
-            R.layout.keyguard_clock_ios2,
-            R.layout.keyguard_clock_ios3,
-            R.layout.keyguard_clock_ios4,
-            R.layout.keyguard_clock_ios5,
-            R.layout.keyguard_clock_ios6,
-            R.layout.keyguard_clock_ios7,
-            R.layout.keyguard_clock_ios8,
-            R.layout.keyguard_clock_ios9,
-            R.layout.keyguard_clock_ios10,
-            R.layout.keyguard_clock_ios11,
-            R.layout.keyguard_clock_ios12,
-            R.layout.keyguard_clock_ios13,
-            R.layout.keyguard_clock_ios14,
-            R.layout.keyguard_clock_ios15,
-            R.layout.keyguard_clock_ios16,
-            R.layout.keyguard_clock_ios17,
-            R.layout.keyguard_clock_ios18,
-            R.layout.keyguard_clock_ios19,
-            R.layout.keyguard_clock_miui,
-            R.layout.keyguard_clock_miui2,
             R.layout.keyguard_clock_cos1,
             R.layout.keyguard_clock_cos2,
-            R.layout.keyguard_clock_oppo,
-            R.layout.keyguard_clock_simple,
-            R.layout.keyguard_clock_ide,
-            R.layout.keyguard_clock_moto,
-            R.layout.keyguard_clock_stylish,
-            R.layout.keyguard_clock_stylish2,
-            R.layout.keyguard_clock_stylish3,
-            R.layout.keyguard_clock_stylish4,
-            R.layout.keyguard_clock_stylish5,
-            R.layout.keyguard_clock_stylish6,
-            R.layout.keyguard_clock_stylish7,
-            R.layout.keyguard_clock_stylish8,
-            R.layout.keyguard_clock_stylish9,
-            R.layout.keyguard_clock_stylish10,
-            R.layout.keyguard_clock_word,
-            R.layout.keyguard_clock_life,
-            R.layout.keyguard_clock_a9,
-            R.layout.keyguard_clock_nos1,
-            R.layout.keyguard_clock_nos2,
-            R.layout.keyguard_clock_space_age,
-            R.layout.keyguard_clock_polyline,
-            R.layout.keyguard_clock_num,
-            R.layout.keyguard_clock_accent,
-            R.layout.keyguard_clock_analog,
-            R.layout.keyguard_clock_block,
-            R.layout.keyguard_clock_bubble,
-            R.layout.keyguard_anci_clock_outline,
-            R.layout.keyguard_anci_clock_ovalium,
-            R.layout.keyguard_anci_clock_rectangle,
-            R.layout.keyguard_anci_clock_wallet,
-            R.layout.keyguard_anci_clockdate_clavicula,
-            R.layout.keyguard_anci_clockdate_kln,
-            R.layout.keyguard_anci_clockdate_miring,
-            R.layout.keyguard_anci_clockdate_scapula,
-            R.layout.keyguard_anci_clockdate_sternum,
-            R.layout.keyguard_sparkCircle,
-            R.layout.keyguard_sparkList,
-            R.layout.keyguard_clock_big1,
-            R.layout.keyguard_clock_big2,
-            R.layout.keyguard_clock_big3,
-            R.layout.keyguard_clock_big4,
-            R.layout.keyguard_clock_sweet,
-            R.layout.keyguard_clock_pixel,
-            R.layout.keyguard_clock_samurai,
-            R.layout.keyguard_clock_gateway,
-            R.layout.keyguard_clock_tall,
-            R.layout.keyguard_clock_gobold,
-            R.layout.keyguard_clock_gobold2,
-            R.layout.keyguard_clock_delirium,
-            R.layout.keyguard_clock_deliriumdual,
-            R.layout.keyguard_clock_skewrom,
-            R.layout.keyguard_clock_skewrom2,
-            R.layout.keyguard_clock_taller,
-            R.layout.keyguard_clock_taller2,
-            R.layout.keyguard_clock_taller3,
-            R.layout.keyguard_clock_modak,
-            R.layout.keyguard_clock_galada,
-            R.layout.keyguard_clock_neu,
-            R.layout.keyguard_clock_neu2,
-            R.layout.keyguard_clock_neu3,
-            R.layout.keyguard_clock_badeen,
+            R.layout.keyguard_clock_oos,
+            R.layout.keyguard_clock_center,
+            R.layout.keyguard_clock_ios,
+            R.layout.keyguard_clock_miui,
+            R.layout.keyguard_clock_simple
         )
     }
 
@@ -181,13 +102,7 @@ class CustomClockPreview : SettingsPreferenceFragment() {
             requireContext().contentResolver,
             Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_STYLE, 0, UserHandle.USER_CURRENT
         )
-        if (mClockPosition < 0 || mClockPosition >= CLOCK_LAYOUTS.size) {
-            mClockPosition = 0
-            Settings.Secure.putIntForUser(
-                requireContext().contentResolver,
-                Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_STYLE, 0, UserHandle.USER_CURRENT
-            )
-        }
+        mClockPosition = STYLE_IDS.indexOf(mClockPosition).coerceAtLeast(0)
         viewPager?.currentItem = mClockPosition
 
         recyclerView = rootView.findViewById(R.id.recycler_view)
@@ -260,7 +175,7 @@ class CustomClockPreview : SettingsPreferenceFragment() {
         applyFab?.setOnClickListener {
             Settings.Secure.putIntForUser(
                 requireContext().contentResolver,
-                Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_STYLE, mClockPosition,
+                Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_STYLE, STYLE_IDS[mClockPosition],
                 UserHandle.USER_CURRENT
             )
             Settings.Secure.putIntForUser(
@@ -273,7 +188,7 @@ class CustomClockPreview : SettingsPreferenceFragment() {
                 Settings.Secure.LOCKSCREEN_SMARTSPACE_ENABLED, 0,
                 UserHandle.USER_CURRENT
             )
-            updateClockOverlays(mClockPosition)
+            updateClockOverlays(STYLE_IDS[mClockPosition])
             SystemUtils.restartSystemUI(requireContext())
         }
 
@@ -395,7 +310,7 @@ class CustomClockPreview : SettingsPreferenceFragment() {
             "Badeen"
         )
         if (clockNameTextView != null && position >= 0 && position < clockNames.size) {
-            clockNameTextView?.text = clockNames[position]
+            clockNameTextView?.text = if (position == 1) "Fluid" else clockNames[STYLE_IDS[position]]
         }
     }
 

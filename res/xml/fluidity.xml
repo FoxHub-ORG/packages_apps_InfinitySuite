@@ -1,0 +1,64 @@
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    android:title="@string/infinity_suite_title">
+    <PreferenceCategory android:title="@string/fluid_controls">
+        <Preference
+            android:key="fluid_QuickSettings"
+            android:icon="@drawable/ic_settings_wireless_filled"
+            android:title="@string/quicksettings_title"
+            android:fragment="com.infinity.suite.fragments.QuickSettings" />
+        <Preference
+            android:key="fluid_StatusBarSettings"
+            android:icon="@drawable/ic_settings_display_filled"
+            android:title="@string/statusbar_title"
+            android:fragment="com.infinity.suite.fragments.StatusBarSettings" />
+        <Preference
+            android:key="fluid_NotificationSettings"
+            android:icon="@drawable/ic_notifications_filled"
+            android:title="@string/notifications_title"
+            android:fragment="com.infinity.suite.fragments.NotificationSettings" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/fluid_appearance">
+        <Preference
+            android:key="fluid_MonetSettings"
+            android:icon="@drawable/ic_settings_wallpaper_filled"
+            android:title="@string/monet_title"
+            android:fragment="com.infinity.suite.fragments.MonetSettings" />
+        <Preference
+            android:key="fluid_ThemesSettings"
+            android:icon="@drawable/ic_apps_filled"
+            android:title="@string/themes_title"
+            android:fragment="com.infinity.suite.fragments.ThemesSettings" />
+        <Preference
+            android:key="fluid_LockScreenSettings"
+            android:icon="@drawable/ic_settings_security_filled"
+            android:title="@string/lockscreen_title"
+            android:fragment="com.infinity.suite.fragments.LockScreenSettings" />
+        <Preference
+            android:key="fluid_AmbientCustomizations"
+            android:icon="@drawable/ic_settings_display_filled"
+            android:title="@string/ambient_text_category_title"
+            android:fragment="com.infinity.suite.fragments.AmbientCustomizations" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/fluid_interaction">
+        <Preference
+            android:key="fluid_NavbarSettings"
+            android:icon="@drawable/ic_devices_other_filled"
+            android:title="@string/navbar_title"
+            android:fragment="com.infinity.suite.fragments.NavbarSettings" />
+        <Preference
+            android:key="fluid_ButtonSettings"
+            android:icon="@drawable/ic_volume_up_filled"
+            android:title="@string/button_title"
+            android:fragment="com.infinity.suite.fragments.ButtonSettings" />
+        <Preference
+            android:key="fluid_PowerMenuSettings"
+            android:icon="@drawable/ic_settings_battery_filled"
+            android:title="@string/powermenu_title"
+            android:fragment="com.infinity.suite.fragments.PowerMenuSettings" />
+        <Preference
+            android:key="fluid_MiscSettings"
+            android:icon="@drawable/ic_settings_system_dashboard_white"
+            android:title="@string/misc_title"
+            android:fragment="com.infinity.suite.fragments.MiscSettings" />
+    </PreferenceCategory>
+</PreferenceScreen>

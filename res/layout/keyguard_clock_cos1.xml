@@ -25,19 +25,32 @@
             android:textColor="@android:color/white"
             android:textSize="15dp" 
             android:textStyle="bold" />
-
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layoutDirection="ltr"
+        android:gravity="center">
         <TextClock
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/Digit4"
-            android:layout_marginTop="5dp"
-            android:format12Hour="hh:mm"
-            android:format24Hour="hh:mm"
-            android:gravity="center"
-            android:singleLine="true"
-            android:textAlignment="center"
-            android:textColor="@android:color/white"
-            android:textSize="40dp" />
+            android:includeFontPadding="false"
+            android:format12Hour="h"
+            android:format24Hour="HH"
+            android:fontFamily="sans-serif-medium"
+            android:textColor="#FFFF404E"
+            android:textSize="44dp" />
+        <TextClock
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:includeFontPadding="false"
+            android:format12Hour=":mm"
+            android:format24Hour=":mm"
+            android:fontFamily="sans-serif-medium"
+            android:textColor="#FFFFFFFF"
+            android:textSize="44dp" />
+    </LinearLayout>
+
 
     </LinearLayout>
 

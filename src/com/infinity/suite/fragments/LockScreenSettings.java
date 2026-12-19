@@ -64,17 +64,12 @@ public class LockScreenSettings extends SettingsPreferenceFragment
     private static final String UDFPS_CATEGORY = "udfps_category";
     private static final String LOCK_SCREEN_FINGERPRINT_CATEGORY = "lock_screen_fingerprint_category";
     private static final String UDFPS_PACKAGE = "com.infinity.udfps.animations";
-    private static final String KEY_CLOCK_COLOR_MODE = "lock_screen_custom_clock_color_mode";
-    private static final String KEY_CLOCK_CUSTOM_COLOR = "lock_screen_custom_clock_custom_color";
-    private static final String COLOR_MODE_CUSTOM = "custom";
     private static final String KEY_SMARTSPACE = "lockscreen_smartspace_enabled";
     private static final String KEY_WEATHER_SETTINGS = "weather_settings";
 
     private PreferenceCategory mFingerprintCategory;
     private Preference mRippleEffect;
     private PreferenceCategory mUdfpsCategory;
-    private ListPreference mClockColorMode;
-    private ColorPickerPreference mClockCustomColor;
 
     private SwitchPreferenceCompat mWeather;
     private SwitchPreferenceCompat mSmartspace;
@@ -118,53 +113,12 @@ public class LockScreenSettings extends SettingsPreferenceFragment
         mWeather = (SwitchPreferenceCompat) findPreference(KEY_WEATHER);
         mWeather.setOnPreferenceChangeListener(this);
 
-        mClockCustomColor = findPreference(KEY_CLOCK_CUSTOM_COLOR);
-        initClockCustomColorPreference();
-
-        mClockColorMode = findPreference(KEY_CLOCK_COLOR_MODE);
-        if (mClockColorMode != null) {
-            String colorMode = Settings.Secure.getStringForUser(
-                    getContext().getContentResolver(),
-                    KEY_CLOCK_COLOR_MODE,
-                    UserHandle.USER_CURRENT);
-            if (TextUtils.isEmpty(colorMode)) {
-                colorMode = mClockColorMode.getValue();
-            }
-            if (TextUtils.isEmpty(colorMode)) {
-                colorMode = "default";
-            }
-            mClockColorMode.setValue(colorMode);
-            mClockColorMode.setOnPreferenceChangeListener(this);
-            updateCustomColorPickerVisibility(colorMode);
-        }
-
         updateSmartspacePreference();
         updateWeatherSettings();
 
         mUdfpsCategory = findPreference(UDFPS_CATEGORY);
         if (!hasUdfpsSupport(getContext())) {
             prefSet.removePreference(mUdfpsCategory);
-        }
-    }
-
-    private void initClockCustomColorPreference() {
-        if (mClockCustomColor == null) {
-            return;
-        }
-
-        int currentColor = Settings.Secure.getIntForUser(
-                getContext().getContentResolver(),
-                KEY_CLOCK_CUSTOM_COLOR,
-                0xFFFFFFFF,
-                UserHandle.USER_CURRENT);
-        mClockCustomColor.setNewPreviewColor(currentColor);
-        mClockCustomColor.setSummary(String.format("#%08x", currentColor));
-        mClockCustomColor.setOnPreferenceChangeListener(this);
-    }
-
-    private void updateCustomColorPickerVisibility(String colorMode) {
-        if (mClockCustomColor != null) {
-            mClockCustomColor.setVisible(COLOR_MODE_CUSTOM.equals(colorMode));
         }
     }
 
@@ -179,19 +133,6 @@ public class LockScreenSettings extends SettingsPreferenceFragment
         } else if (preference == mWeather) {
             mWeather.setChecked((Boolean)newValue);
             SystemUtils.showSystemUiRestartDialog(getContext());
-            return true;
-        } else if (preference == mClockColorMode) {
-            updateCustomColorPickerVisibility((String) newValue);
-            return true;
-        } else if (preference == mClockCustomColor) {
-            String hex = ColorPickerPreference.convertToARGB(
-                    Integer.valueOf(String.valueOf(newValue)));
-            preference.setSummary(hex);
-            Settings.Secure.putIntForUser(
-                    getContext().getContentResolver(),
-                    KEY_CLOCK_CUSTOM_COLOR,
-                    ColorPickerPreference.convertToColorInt(hex),
-                    UserHandle.USER_CURRENT);
             return true;
         }
 
@@ -276,9 +217,6 @@ public class LockScreenSettings extends SettingsPreferenceFragment
         super.onResume();
         updateSmartspacePreference();
         updateWeatherSettings();
-        if (mClockColorMode != null) {
-            updateCustomColorPickerVisibility(mClockColorMode.getValue());
-        }
     }
 
     @Override

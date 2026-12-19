@@ -25,19 +25,12 @@
         <item>4</item>
     </string-array>
 
-    <string-array name="infinity_qs_style_entries">
+    <string-array name="infinity_qs_style_entries" translatable="false">
         <item>@string/infinity_qs_style_stock</item>
-        <item>@string/infinity_qs_style_infinity_x</item>
-        <item>@string/infinity_qs_style_hyperos</item>
-        <item>@string/infinity_qs_style_oxygenos</item>
         <item>@string/infinity_qs_style_coloros</item>
     </string-array>
-
     <string-array name="infinity_qs_style_values" translatable="false">
         <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
         <item>4</item>
     </string-array>
 
