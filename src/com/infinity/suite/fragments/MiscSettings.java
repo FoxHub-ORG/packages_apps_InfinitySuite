@@ -46,6 +46,13 @@ public class MiscSettings extends SettingsPreferenceFragment implements
 
     public static final String TAG = "MiscSettings";
 
+    private static final String FLASH_SMS = "disable_flash_sms";
+
+    private static boolean supportsSms(Context context) {
+        return context.getPackageManager().hasSystemFeature(
+                android.content.pm.PackageManager.FEATURE_TELEPHONY_MESSAGING);
+    }
+
     private static final String POCKET_JUDGE = "pocket_judge";
 
     private Preference mPocketJudge;
@@ -58,6 +65,9 @@ public class MiscSettings extends SettingsPreferenceFragment implements
 
         final PreferenceScreen prefScreen = getPreferenceScreen();
         final Resources res = getResources();
+
+        Preference flashSms = prefScreen.findPreference(FLASH_SMS);
+        if (flashSms != null) flashSms.setVisible(supportsSms(requireContext()));
 
         mPocketJudge = (Preference) prefScreen.findPreference(POCKET_JUDGE);
         boolean mPocketJudgeSupported = res.getBoolean(
@@ -103,6 +113,7 @@ public class MiscSettings extends SettingsPreferenceFragment implements
                     if (!mPocketJudgeSupported)
                         keys.add(POCKET_JUDGE);
 
+                    if (!supportsSms(context)) keys.add(FLASH_SMS);
                     return keys;
                 }
             };

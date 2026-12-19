@@ -73,8 +73,16 @@ class StatusBarLogoStylePreference @JvmOverloads constructor(
 
             val isLandscape = ctx.resources.configuration.orientation ==
                     Configuration.ORIENTATION_LANDSCAPE
-            val span = if (isLandscape) 2 else 1
-            layoutManager = GridLayoutManager(ctx, span)
+            val grid = GridLayoutManager(ctx, 1)
+            layoutManager = grid
+            // Settings can occupy just one pane, even in landscape.
+            addOnLayoutChangeListener { view, left, _, right, _, _, _, _, _ ->
+                val available = right - left - view.paddingLeft - view.paddingRight
+                val cellWidth = 216f * resources.displayMetrics.density *
+                    resources.configuration.fontScale.coerceAtLeast(1f)
+                val columns = (available / cellWidth).toInt().coerceIn(1, 2)
+                if (grid.spanCount != columns) grid.spanCount = columns
+            }
             adapter = IconAdapter(getCurrentValue())
 
             post {
@@ -115,7 +123,8 @@ class StatusBarLogoStylePreference @JvmOverloads constructor(
 
         val density = ctx.resources.displayMetrics.density
 
-        val maxDp = if (ctx.resources.configuration.orientation ==
+        val maxDp = if (ctx.resources.configuration.screenWidthDp >= 600 ||
+                ctx.resources.configuration.orientation ==
                 Configuration.ORIENTATION_LANDSCAPE) {
             DIALOG_MAX_WIDTH_DP_LANDSCAPE
         } else {

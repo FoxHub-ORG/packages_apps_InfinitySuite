@@ -260,7 +260,7 @@
     <string name="show_settings_header_title">Show animated settings header</string>
     <string name="show_settings_header_summary">Display wallpaper based header image below search bar</string>
     <string name="settings_style_footer_text">
-        There are still some tunings you can make to your settings style besides these, A settings app restart maybe required after the tunings performed.\n\nSettings UI style includes the following tunings:\n1. Long pressing on settings homepage wallpaper based header image will blur/unblur the image background.\n2. The text present inside the homepage header is by default your device name, you can change it or even put an empty space in About phone &gt; Device name.\n3. Clicking avatar image next to search bar will let you customize your name displayed in random contextual message greetings and also the avatar icon, Google photos app must be installed if wish to set a custom avatar icon, by default displayed name and icon is Owner and default android user drawable respectively or based on your Google account. 
+        Touch and hold the Settings header to toggle wallpaper blur. Change the header name in Settings &gt; Device name.\n\nTap the avatar beside Search to personalize your greeting and profile picture. Custom pictures require Google Photos. Some changes take effect after you restart Settings.
     </string>
 
     <!-- Shake Gestures -->
