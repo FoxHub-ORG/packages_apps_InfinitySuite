@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="infinity_suite_title">Infinity Suite</string>
+    <string name="infinity_suite_title">Fluidity</string>
     <string name="text_monet_color">Monet 颜色</string>
     <string name="text_wallpapers">壁纸</string>
     <string name="text_theme_packs">主题包</string>
@@ -39,7 +39,7 @@
     <string name="media_player_category">媒体播放器</string>
     <string name="footer_category">底部</string>
     <string name="team_title">关于团队</string>
-    <string name="team_subtitle">Infinity X 背后的孤胆英雄</string>
+    <string name="team_subtitle">FluidOS 背后的孤胆英雄</string>
     <string name="lead_devs">首席开发</string>
     <string name="team_tejas">Tejas Singh (tejas101k)</string>
     <string name="team_tejas_role">首席开发与源码管理</string>
@@ -416,7 +416,7 @@
     <string name="disable_flash_sms_summary">关闭全屏闪信消息，改为作为普通消息接收</string>
     <string name="infinity_qs_style_title">快速设置面板样式</string>
     <string name="infinity_qs_style_stock">原生样式</string>
-    <string name="infinity_qs_style_infinity_x">Infinity X 样式</string>
+    <string name="infinity_qs_style_infinity_x">FluidOS 样式</string>
     <string name="infinity_qs_style_hyperos">HyperOS 样式</string>
     <string name="infinity_qs_style_oxygenos">OxygenOS 样式</string>
     <string name="emoji_style_title">Emoji 样式</string>
@@ -489,7 +489,7 @@
     <string name="dynamic_island_ongoing_activities_summary">在 Island 中显示后台任务，如下载、备份或解压缩</string>
     <string name="dynamic_island_calls_title">进行中通话</string>
     <string name="dynamic_island_calls_summary">显示您的进行中通话状态，包括时长和快速控制</string>
-    <string name="infinity_bar_lockscreen_media_title">在锁屏上将 InfinityBar 显示为媒体播放器</string>
+    <string name="infinity_bar_lockscreen_media_title">在锁屏上将 Dynamic Island 显示为媒体播放器</string>
     <string name="infinity_bar_lockscreen_media_summary">将默认锁屏媒体播放器替换为紧凑的 Samsung NowBar 风格播放器</string>
     <string name="infinity_bar_lockscreen_media_lyrics_title">在锁屏上显示音乐歌词</string>
     <string name="infinity_bar_lockscreen_media_lyrics_summary">在锁屏和 AOD 上显示支持的音乐播放的歌词（如果可用）</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="infinity_suite_title">Infinity Suite</string>
+    <string name="infinity_suite_title">Fluidity</string>
     <string name="text_monet_color">Màu Monet</string>
     <string name="text_wallpapers">Hình nền</string>
     <string name="text_theme_packs">Gói chủ đề</string>
@@ -39,7 +39,7 @@
     <string name="media_player_category">Trình phát đa phương tiện</string>
     <string name="footer_category">Chân trang</string>
     <string name="team_title">Giới thiệu Nhóm</string>
-    <string name="team_subtitle">Đội quân một người làm việc đằng sau Infinity X</string>
+    <string name="team_subtitle">Đội quân một người làm việc đằng sau FluidOS</string>
     <string name="lead_devs">Trưởng nhóm phát triển</string>
     <string name="team_tejas">Tejas Singh (tejas101k)</string>
     <string name="team_tejas_role">Trưởng nhóm phát triển &amp; Quản lý nguồn</string>
@@ -416,7 +416,7 @@
     <string name="disable_flash_sms_summary">Tắt tin nhắn Flash SMS toàn màn hình và nhận chúng dưới dạng tin nhắn thông thường</string>
     <string name="infinity_qs_style_title">Kiểu bảng QS</string>
     <string name="infinity_qs_style_stock">Kiểu Gốc</string>
-    <string name="infinity_qs_style_infinity_x">Kiểu Infinity X</string>
+    <string name="infinity_qs_style_infinity_x">Kiểu FluidOS</string>
     <string name="infinity_qs_style_hyperos">Kiểu HyperOS</string>
     <string name="infinity_qs_style_oxygenos">Kiểu OxygenOS</string>
     <string name="emoji_style_title">Kiểu biểu tượng cảm xúc</string>
@@ -489,7 +489,7 @@
     <string name="dynamic_island_ongoing_activities_summary">Hiển thị các tác vụ nền như tải xuống, sao lưu hoặc giải nén trên island</string>
     <string name="dynamic_island_calls_title">Cuộc gọi đang diễn ra</string>
     <string name="dynamic_island_calls_summary">Hiển thị trạng thái cuộc gọi đang diễn ra của bạn với thời lượng và điều khiển nhanh</string>
-    <string name="infinity_bar_lockscreen_media_title">Hiển thị InfinityBar làm Trình phát Đa phương tiện trên Màn hình khóa</string>
+    <string name="infinity_bar_lockscreen_media_title">Hiển thị Dynamic Island làm Trình phát Đa phương tiện trên Màn hình khóa</string>
     <string name="infinity_bar_lockscreen_media_summary">Thay thế trình phát đa phương tiện màn hình khóa mặc định bằng trình phát kiểu Samsung NowBar nhỏ gọn</string>
     <string name="infinity_bar_lockscreen_media_lyrics_title">Hiển thị lời bài hát trên màn hình khóa</string>
     <string name="infinity_bar_lockscreen_media_lyrics_summary">Hiển thị lời bài hát đang phát được hỗ trợ trên màn hình khóa và AOD bất cứ khi nào có sẵn</string>

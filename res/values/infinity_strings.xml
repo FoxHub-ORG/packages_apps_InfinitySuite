@@ -62,7 +62,7 @@
     <string name="footer_category">Footer</string>
     <!-- Team Info -->
     <string name="team_title">About Team</string>
-    <string name="team_subtitle">The one-man army working behind Infinity X</string>
+    <string name="team_subtitle">The one-man army working behind FluidOS</string>
     
     <!-- Team strings -->
     <string name="lead_devs">Lead Developer</string>
@@ -540,7 +540,7 @@
     <!-- Infinity QS style -->
     <string name="infinity_qs_style_title">QS Panel Style</string>
     <string name="infinity_qs_style_stock">Stock Style</string>
-    <string name="infinity_qs_style_infinity_x">Infinity X Style</string>
+    <string name="infinity_qs_style_infinity_x">FluidOS Style</string>
     <string name="infinity_qs_style_hyperos">HyperOS Style</string>
     <string name="infinity_qs_style_oxygenos">OxygenOS Style</string>
     <string name="infinity_qs_style_coloros" translatable="false">ColorOS Style</string>
@@ -642,7 +642,7 @@
     <string name="dynamic_island_calls_summary">Show your ongoing call status with duration, and quick controls</string>
 
     <!-- Infinity Bar -->
-    <string name="infinity_bar_lockscreen_media_title">Display InfinityBar as Media Player on Lockscreen</string>
+    <string name="infinity_bar_lockscreen_media_title">Display Dynamic Island as Media Player on Lockscreen</string>
     <string name="infinity_bar_lockscreen_media_summary">Replace default lockscreen media player with a compact Samsung NowBar style player</string>
 
     <!-- Lockscreen lyrics -->

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="infinity_suite_title">Infinity Suite</string>
+    <string name="infinity_suite_title">Fluidity</string>
     <string name="text_monet_color">Monet Rengi</string>
     <string name="text_wallpapers">Duvar Kağıtları</string>
     <string name="text_theme_packs">Tema Paketleri</string>
@@ -39,7 +39,7 @@
     <string name="media_player_category">Medya oynatıcı</string>
     <string name="footer_category">Alt Bilgi</string>
     <string name="team_title">Takım Hakkında</string>
-    <string name="team_subtitle">Infinity X\'in arkasındaki tek kişilik ordu</string>
+    <string name="team_subtitle">FluidOS\'in arkasındaki tek kişilik ordu</string>
     <string name="lead_devs">Baş Geliştirici</string>
     <string name="team_tejas">Tejas Singh (tejas101k)</string>
     <string name="team_tejas_role">Baş Geliştirici ve Kaynak Yöneticisi</string>
@@ -416,7 +416,7 @@
     <string name="disable_flash_sms_summary">Tam ekran anlık SMS mesajlarını kapat ve bunun yerine normal mesaj olarak al</string>
     <string name="infinity_qs_style_title">QS Paneli Stili</string>
     <string name="infinity_qs_style_stock">Stok Stil</string>
-    <string name="infinity_qs_style_infinity_x">Infinity X Stili</string>
+    <string name="infinity_qs_style_infinity_x">FluidOS Stili</string>
     <string name="infinity_qs_style_hyperos">HyperOS Stili</string>
     <string name="infinity_qs_style_oxygenos">OxygenOS Stili</string>
     <string name="emoji_style_title">Emoji stili</string>
@@ -489,7 +489,7 @@
     <string name="dynamic_island_ongoing_activities_summary">İndirmeler, yedeklemeler veya sıkıştırma açma gibi arka plan görevlerini Island\'da göster</string>
     <string name="dynamic_island_calls_title">Devam eden aramalar</string>
     <string name="dynamic_island_calls_summary">Devam eden arama durumunu süre ve hızlı kontrollerle göster</string>
-    <string name="infinity_bar_lockscreen_media_title">InfinityBar\'ı Kilit Ekranında Medya Oynatıcı Olarak Göster</string>
+    <string name="infinity_bar_lockscreen_media_title">Dynamic Island\'ı Kilit Ekranında Medya Oynatıcı Olarak Göster</string>
     <string name="infinity_bar_lockscreen_media_summary">Varsayılan kilit ekranı medya oynatıcısını kompakt bir Samsung NowBar stili oynatıcıyla değiştir</string>
     <string name="infinity_bar_lockscreen_media_lyrics_title">Kilit ekranında müzik şarkı sözlerini göster</string>
     <string name="infinity_bar_lockscreen_media_lyrics_summary">Mevcut olduğunda desteklenen çalan müziğin şarkı sözlerini kilit ekranında ve AOD\'de göster</string>

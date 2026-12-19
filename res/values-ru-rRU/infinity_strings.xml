@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="infinity_suite_title">Infinity Suite</string>
+    <string name="infinity_suite_title">Fluidity</string>
     <string name="text_monet_color">Цвет Monet</string>
     <string name="text_wallpapers">Обои</string>
     <string name="text_theme_packs">Пакеты тем</string>
@@ -39,7 +39,7 @@
     <string name="media_player_category">Медиаплеер</string>
     <string name="footer_category">Нижний колонтитул</string>
     <string name="team_title">О команде</string>
-    <string name="team_subtitle">Одиночная армия, работающая над Infinity X</string>
+    <string name="team_subtitle">Одиночная армия, работающая над FluidOS</string>
     <string name="lead_devs">Ведущий разработчик</string>
     <string name="team_tejas">Tejas Singh (tejas101k)</string>
     <string name="team_tejas_role">Ведущий разработчик и обработчик исходного кода</string>
@@ -416,7 +416,7 @@
     <string name="disable_flash_sms_summary">Отключить полноэкранные Flash SMS сообщения и получать их как обычные сообщения</string>
     <string name="infinity_qs_style_title">Стиль панели QS</string>
     <string name="infinity_qs_style_stock">Стоковый стиль</string>
-    <string name="infinity_qs_style_infinity_x">Стиль Infinity X</string>
+    <string name="infinity_qs_style_infinity_x">Стиль FluidOS</string>
     <string name="infinity_qs_style_hyperos">Стиль HyperOS</string>
     <string name="infinity_qs_style_oxygenos">Стиль OxygenOS</string>
     <string name="emoji_style_title">Стиль эмодзи</string>
@@ -489,7 +489,7 @@
     <string name="dynamic_island_ongoing_activities_summary">Показывать фоновые задачи, такие как загрузки, резервное копирование или распаковка в Island</string>
     <string name="dynamic_island_calls_title">Текущие звонки</string>
     <string name="dynamic_island_calls_summary">Показывать статус текущего звонка с длительностью и быстрым управлением</string>
-    <string name="infinity_bar_lockscreen_media_title">Отображать InfinityBar как медиаплеер на экране блокировки</string>
+    <string name="infinity_bar_lockscreen_media_title">Отображать Dynamic Island как медиаплеер на экране блокировки</string>
     <string name="infinity_bar_lockscreen_media_summary">Заменить стандартный медиаплеер экрана блокировки на компактный плеер в стиле Samsung NowBar</string>
     <string name="infinity_bar_lockscreen_media_lyrics_title">Отображать тексты песен на экране блокировки</string>
     <string name="infinity_bar_lockscreen_media_lyrics_summary">Показывать тексты поддерживаемых воспроизводимых песен на экране блокировки и AOD, когда они доступны</string>
